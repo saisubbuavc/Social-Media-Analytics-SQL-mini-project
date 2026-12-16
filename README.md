@@ -191,17 +191,6 @@ Identifies countries containing the largest number of top-followed users.
 | Date Functions | Extracts hours and weekdays from timestamps. |
 | Aggregate Functions | Calculates counts, sums, and averages. |
 
-## Important concepts to understand for your project
-These are the most important concepts you may be asked about during an interview.
-1. CTE (WITH) – Creates a temporary named result set to simplify complex queries.
-2. JOIN – Combines related information from multiple tables.
-3. LEFT JOIN – Includes all records from the left table, even when matching records do not exist in the right table.
-4. GROUP BY – Groups records to perform calculations such as COUNT, SUM, and AVG.
-5. HAVING – Filters grouped results after aggregation.
-6. EXISTS / NOT EXISTS – Checks whether matching records exist or do not exist.
-7. Self JOIN – Joins a table with itself, useful for finding mutual followers.
-8. Window Function (NTILE) – Divides ordered records into approximately equal groups.
-
 ## Key Learning Outcomes
 
 - Understanding relational database structures.
