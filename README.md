@@ -150,7 +150,7 @@ Identifies countries containing the largest number of top-followed users.
 - Window functions: NTILE()
 
 ## Logic behind the 10 SQL questions
-|**Question**|	|**Logic used**|	|**SQL concepts**|
+| **Question** |	| **Logic used** |	| **SQL concepts** |
 |---|---|---|
 |Q1. Most Active Users|	|Count the number of posts and comments made by each user separately. Add both counts and sort users by total activity in descending order. Display the top 10.|	|CTE, LEFT JOIN, COUNT, COALESCE, ORDER BY|
 |Q2. Most Liked Posts	Join posts with users and likes.| |Count the likes received by each post, then sort by the highest number of likes.|	|JOIN, LEFT JOIN, COUNT, GROUP BY|
@@ -163,7 +163,7 @@ Identifies countries containing the largest number of top-followed users.
 |Q9. Inactive Users|	|Identify users who do not have any posts, likes, or comments by checking the three activity tables.|	|NOT EXISTS, Subqueries|
 |Q10. Top Countries with Most Influencers|	|Calculate followers for every user, rank users into 10 groups using NTILE(10), select the top group, and count influencers country-wise.|	|CTE, LEFT JOIN, NTILE(), GROUP BY|
 ## Logic behind the 4 bonus questions
-|**Bonus**|	|**Logic used**|	|**SQL concepts**|
+| **Bonus** |	| **Logic used** |	| **SQL concepts** |
 |---|---|---|
 |1. Engagement per Post|	|Calculate total likes and comments for each creator and divide the total interactions by their number of posts.|	|CTE, JOIN, COUNT, NULLIF|
 |2. Mutual Followers|	|Self-join the followers table to find pairs where both users follow each other.|	|Self JOIN|
