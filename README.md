@@ -188,7 +188,7 @@ These are the most important concepts you may be asked about during an interview
 - Analyzing user engagement and social media activity.
 - Using CTEs and window functions for advanced analysis.
 - Extracting actionable insights from structured data.
-
+| Table | Description |
 
 
 ## Author
