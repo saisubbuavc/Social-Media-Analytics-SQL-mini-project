@@ -149,26 +149,48 @@ Identifies countries containing the largest number of top-followed users.
 - Date and time functions
 - Window functions: NTILE()
 
-## Logic behind the 10 SQL questions
-| **Question** |	| **Logic used** |	| **SQL concepts** |
+
+## SQL Logic Used for Each Business Question
+
+| No. | Business Question | SQL Logic / Approach |
 |---|---|---|
-|Q1. Most Active Users|	|Count the number of posts and comments made by each user separately. Add both counts and sort users by total activity in descending order. Display the top 10.|	|CTE, LEFT JOIN, COUNT, COALESCE, ORDER BY|
-|Q2. Most Liked Posts	Join posts with users and likes.| |Count the likes received by each post, then sort by the highest number of likes.|	|JOIN, LEFT JOIN, COUNT, GROUP BY|
-|Q3. Top Countries by Average Engagement	First calculate the number of likes received by each post.| |Then connect posts to their creators and group the results by country to calculate average likes per post.|	|CTE, LEFT JOIN, AVG, GROUP BY|
-|Q4. Trending Hashtags	Join hashtags with the post_hashtags table.| |Count how many distinct posts use each hashtag and filter hashtags used in more than 20 posts.|	|JOIN, COUNT DISTINCT, GROUP BY, HAVING|
-|Q5. Top Influencers	Join users with the followers table and count the followers for each user.| |Sort the users based on follower count and select the top 10.|	|LEFT JOIN, COUNT, GROUP BY, ORDER BY|
-|Q6. Followers Who Never Interacted| |Identify users who follow at least one account.Then exclude users who have liked or commented on any post.|	|EXISTS, NOT EXISTS, Subqueries|
-|Q7. Hashtags with Highest Engagement	Calculate likes and comments for every post.| |Connect the post engagement results with hashtags and calculate total engagement for each hashtag.|	|CTE, JOIN, COUNT DISTINCT, SUM|
-|Q8. Busiest Posting Hours or Days	Extract the hour and weekday from the post creation timestamp.| |Count posts for each hour and weekday to identify peak posting times.|	|HOUR(), DAYNAME(), DAYOFWEEK(), GROUP BY|
-|Q9. Inactive Users|	|Identify users who do not have any posts, likes, or comments by checking the three activity tables.|	|NOT EXISTS, Subqueries|
-|Q10. Top Countries with Most Influencers|	|Calculate followers for every user, rank users into 10 groups using NTILE(10), select the top group, and count influencers country-wise.|	|CTE, LEFT JOIN, NTILE(), GROUP BY|
-## Logic behind the 4 bonus questions
-| **Bonus** |	| **Logic used** |	| **SQL concepts** |
+| 1 | Most Active Users | Used CTEs to separately calculate each user's post count and comment count. Combined both counts using `COALESCE()` and sorted by total activity in descending order. |
+| 2 | Most Liked Posts and Creators | Joined `posts`, `users`, and `likes` tables. Used `COUNT()` to calculate likes for each post and `ORDER BY` to identify the top 10 posts. |
+| 3 | Top Countries by Average Engagement | Used a CTE to calculate likes per post. Joined the result with the `users` table, grouped by country, and calculated average likes using `AVG()`. |
+| 4 | Trending Hashtags | Joined `hashtags` and `post_hashtags`. Used `COUNT(DISTINCT post_id)` to count how many posts contain each hashtag and `HAVING` to filter hashtags used in more than 20 posts. |
+| 5 | Top Influencers | Used a `LEFT JOIN` between `users` and `followers`. Applied `COUNT()` to calculate followers for each user and sorted the results in descending order. |
+| 6 | Followers Who Never Interacted | Used `EXISTS` to identify users who follow other accounts and `NOT EXISTS` to exclude users who have liked or commented on posts. |
+| 7 | Hashtags with Highest Engagement | Used a CTE to calculate likes and comments for each post. Joined it with hashtag mapping tables and calculated total engagement using `SUM()`. |
+| 8 | Busiest Posting Hours or Days | Used MySQL date and time functions such as `HOUR()`, `DAYNAME()`, and `DAYOFWEEK()` to group posts by hour and weekday. |
+| 9 | Inactive Users | Used multiple `NOT EXISTS` subqueries to identify users who have never created posts, liked posts, or commented. |
+| 10 | Top Countries with Most Influencers | Used a CTE to calculate follower counts, applied the `NTILE(10)` window function to divide users into ten groups, and counted top-group influencers country-wise. |
+
+## Bonus Questions – SQL Logic
+
+| No. | Bonus Analysis | SQL Logic / Approach |
 |---|---|---|
-|1. Engagement per Post|	|Calculate total likes and comments for each creator and divide the total interactions by their number of posts.|	|CTE, JOIN, COUNT, NULLIF|
-|2. Mutual Followers|	|Self-join the followers table to find pairs where both users follow each other.|	|Self JOIN|
-|3. Most Used Hashtags by Top 5 Influencers|	|Identify the five users with the highest follower counts, find their posts, and count the hashtags used in those posts.|	|CTE, JOIN, ORDER BY, LIMIT|
-|4. Country-wise Engagement Leaderboard| |Calculate total posts, likes, and comments for each user, then aggregate those values by country and rank countries by engagement.|	|CTE, LEFT JOIN, SUM, GROUP BY|
+| 1 | Engagement per Post | Used joins and aggregate functions to calculate total likes and comments for each user. Divided total interactions by the number of posts using `NULLIF()` to avoid division by zero. |
+| 2 | Mutual Followers | Used a self-join on the `followers` table to identify pairs of users who follow each other. |
+| 3 | Most Used Hashtags by Top 5 Influencers | Used a CTE to identify the top five users by follower count. Joined their posts with hashtag mapping tables and counted hashtag usage. |
+| 4 | Country-wise Engagement Leaderboard | Calculated posts, likes, and comments for each user, then grouped the results by country to calculate total engagement. |
+
+## Important SQL Concepts Applied
+
+| SQL Concept | Purpose in This Project |
+|---|---|
+| JOIN | Combines data from multiple related tables. |
+| LEFT JOIN | Includes users or posts even when matching records do not exist. |
+| SELF JOIN | Identifies mutual follower relationships. |
+| GROUP BY | Groups records for aggregate calculations. |
+| HAVING | Filters grouped results based on aggregate conditions. |
+| CTE | Organizes complex queries into smaller, readable steps. |
+| EXISTS / NOT EXISTS | Checks whether related records exist or do not exist. |
+| COALESCE | Replaces NULL values with default values such as zero. |
+| NULLIF | Prevents division-by-zero errors. |
+| Window Functions | Ranks or divides records without losing individual rows. |
+| Date Functions | Extracts hours and weekdays from timestamps. |
+| Aggregate Functions | Calculates counts, sums, and averages. |
+
 ## Important concepts to understand for your project
 These are the most important concepts you may be asked about during an interview.
 1. CTE (WITH) – Creates a temporary named result set to simplify complex queries.
@@ -188,7 +210,6 @@ These are the most important concepts you may be asked about during an interview
 - Analyzing user engagement and social media activity.
 - Using CTEs and window functions for advanced analysis.
 - Extracting actionable insights from structured data.
-| Table | Description |
 
 
 ## Author
